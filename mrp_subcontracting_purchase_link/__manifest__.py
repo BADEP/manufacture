@@ -7,7 +7,7 @@
     "license": "LGPL-3",
     "author": "Quartile Limited, ForgeFlow, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/manufacture",
-    "depends": ["purchase", "mrp_subcontracting"],
+    "depends": ["purchase", "purchase_stock", "mrp_subcontracting"],
     "data": ["views/purchase_order_views.xml", "views/mrp_production_views.xml"],
     "post_init_hook": "post_init_hook",
     "installable": True,
