@@ -123,8 +123,10 @@ class MrpProduction(models.Model):
             if sorted(order.lot_producing_ids.mapped("name")) == sorted(lot_names):
                 continue
             finish_moves = order.move_finished_ids.filtered(
-                lambda mv, mo=order: mv.product_id == mo.product_id
-                and mv.state not in ("done", "cancel")
+                lambda mv, mo=order: (
+                    mv.product_id == mo.product_id
+                    and mv.state not in ("done", "cancel")
+                )
             )
             if finish_moves and finish_moves.quantity and not finish_moves.picked:
                 lots = order._create_or_get_propagated_lots(lot_names)

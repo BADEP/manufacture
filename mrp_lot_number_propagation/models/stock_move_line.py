@@ -23,8 +23,10 @@ class StockMoveLine(models.Model):
     @staticmethod
     def _check_propagating_finished_lot(moves):
         moves = moves.exists().filtered(
-            lambda move: move.propagate_lot_number
-            and move.raw_material_production_id.exists()
-            and move.raw_material_production_id.lot_producing_ids
+            lambda move: (
+                move.propagate_lot_number
+                and move.raw_material_production_id.exists()
+                and move.raw_material_production_id.lot_producing_ids
+            )
         )
         moves._ensure_production_propagating_finished_lot()
