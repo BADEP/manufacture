@@ -245,9 +245,7 @@ class TestMrpProduction(Common):
         order = self._create_order(self.bom_product_product, self.bom, qty=5)
         self._update_stock_component_qty(order)
         order.action_confirm()
-        tracked_moves = order.move_raw_ids.filtered(
-            lambda mv: mv.product_id.tracking != "none"
-        )
+        tracked_moves = order.move_raw_ids.filtered(lambda mv: mv.product_id.tracking)
         self.assertTrue(len(tracked_moves) > 1)
         res = order.button_mark_done()
         self.assertEqual(type(res), dict)

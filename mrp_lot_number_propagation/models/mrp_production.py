@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -63,10 +63,7 @@ class MrpProduction(models.Model):
             lambda ln: (
                 ln.lot_id
                 and ln.product_id.tracking == "serial"
-                and tools.float_compare(
-                    ln.quantity, 1, precision_rounding=ln.product_uom_id.rounding
-                )
-                == 0
+                and ln.uom_id.compare(ln.quantity, 1) == 0
             )
         )
         return list(dict.fromkeys(lines.mapped("lot_id.name")))
@@ -100,11 +97,12 @@ class MrpProduction(models.Model):
             else:
                 propagate_move.propagate_lot_number = True
 
-    def pre_button_mark_done(self):
+    def button_mark_done(self):
         # Pre-assign the finished serials from the reserved components serials.
-        # So serials are not generated
+        # So serials are not generated (done at the start of button_mark_done
+        # since 20.0, before pre_button_mark_done)
         self._create_and_assign_propagated_lot_number()
-        return super().pre_button_mark_done()
+        return super().button_mark_done()
 
     def _create_and_assign_propagated_lot_number(self):
         for order in self:

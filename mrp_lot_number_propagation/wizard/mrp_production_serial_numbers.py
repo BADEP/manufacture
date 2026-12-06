@@ -48,13 +48,15 @@ class MrpBatchProduct(models.TransientModel):
 
     def action_apply(self):
         self._check_propagated_lot_number()
-        self = self.with_context(lot_propagation=True)
-        return super().action_apply()
+        return super(
+            MrpBatchProduct, self.with_context(lot_propagation=True)
+        ).action_apply()
 
     def action_split_and_assign_serials(self):
         self._check_propagated_lot_number()
-        self = self.with_context(lot_propagation=True)
-        return super().action_split_and_assign_serials()
+        return super(
+            MrpBatchProduct, self.with_context(lot_propagation=True)
+        ).action_split_and_assign_serials()
 
     def _check_propagated_lot_number(self):
         if not self.is_lot_number_propagated:
